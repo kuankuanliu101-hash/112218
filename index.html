@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台中市立居仁國民中學 112學年度 第二學期 八年級 第一次定期評量</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Confetti JS for Fireworks -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- html2pdf JS for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+            background-color: #Fdfbf7;
+            color: #4a4a4a;
+            font-size: 18px;
+        }
+
+        /* Macaron Color Palette */
+        .macaron-pink { background-color: #FFD1DC; color: #7a3a4b; }
+        .macaron-blue { background-color: #AEC6CF; color: #2d4b5a; }
+        .macaron-green { background-color: #C1E1C1; color: #3a5a3a; }
+        .macaron-yellow { background-color: #FDFD96; color: #7a6a15; }
+        .macaron-purple { background-color: #E6E6FA; color: #4a3a6a; }
+        .macaron-teal { background-color: #B2D8D8; color: #2d4b4b; }
+        
+        /* Borders for Macaron Cards */
+        .border-m-pink { border-color: #FFB6C1; }
+        .border-m-blue { border-color: #87CEFA; }
+        .border-m-green { border-color: #98FB98; }
+        .border-m-yellow { border-color: #F0E68C; }
+        .border-m-teal { border-color: #A2C8C8; }
+
+        /* Magic UI Elements */
+        .magic-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        
+        /* Menu Cards */
+        .menu-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 4px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Completion Badge */
+        .badge-completed {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            font-weight: 900;
+            padding: 20px 30px 5px 15px;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 14px;
+            z-index: 10;
+        }
+
+        /* Option Color Blocks (Kahoot Style) */
+        .opt-block {
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 2px solid transparent;
+            font-weight: 700;
+            border-radius: 1rem;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .opt-block:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.08); }
+        .opt-block.selected { transform: scale(1.02); box-shadow: 0 0 0 4px rgba(255,255,255,0.6) inset, 0 0 15px rgba(0,0,0,0.15); border-width: 3px; }
+
+        /* A - Pink */
+        .opt-c0 { background-color: #FFE4E6; color: #9F1239; border-color: #FDA4AF; }
+        .opt-c0:hover { background-color: #FECDD3; }
+        .opt-c0.selected { background-color: #FDA4AF; border-color: #E11D48; color: #881337; }
+
+        /* B - Blue */
+        .opt-c1 { background-color: #E0F2FE; color: #075985; border-color: #7DD3FC; }
+        .opt-c1:hover { background-color: #BAE6FD; }
+        .opt-c1.selected { background-color: #7DD3FC; border-color: #0284C7; color: #0C4A6E; }
+
+        /* C - Yellow */
+        .opt-c2 { background-color: #FEF08A; color: #854D0E; border-color: #FDE047; }
+        .opt-c2:hover { background-color: #FDE047; }
+        .opt-c2.selected { background-color: #FACC15; border-color: #CA8A04; color: #713F12; }
+
+        /* D - Green */
+        .opt-c3 { background-color: #DCFCE7; color: #166534; border-color: #86EFAC; }
+        .opt-c3:hover { background-color: #BBF7D0; }
+        .opt-c3.selected { background-color: #86EFAC; border-color: #16A34A; color: #14532D; }
+
+        /* Input Styling */
+        .magic-input {
+            transition: all 0.2s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            letter-spacing: 1px;
+        }
+        .magic-input:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+        }
+        .magic-input::placeholder {
+            color: #ffb6c1;
+            opacity: 0.7;
+            letter-spacing: 1px;
+            font-weight: normal;
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #FFD1DC; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FFB6C1; }
+
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Header -->
+    <header class="macaron-pink text-center py-6 shadow-md rounded-b-3xl relative z-10">
+        <h1 class="text-3xl md:text-4xl font-black mb-3 flex justify-center items-center gap-2">
+            台中市立居仁國民中學
+        </h1>
+        <p class="text-lg md:text-xl font-bold opacity-80 flex flex-wrap justify-center items-center gap-x-4 gap-y-2">
+            <span>112學年度</span>
+            <span>第二學期</span>
+            <span class="bg-white text-pink-700 px-2 py-0.5 rounded-lg shadow-sm">八年級</span>
+            <span>第一次定期評量</span>
+        </p>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto mt-10 px-4 relative">
+
+        <!-- Home Menu -->
+        <section id="view-home" class="fade-in max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-700">歡迎來到魔法大廳！請選擇你的挑戰關卡：</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <!-- Menu Card 1: 文意字彙 -->
+                <div onclick="openView('view-part2')" class="menu-card macaron-pink rounded-3xl p-4 md:p-6 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2">
+                    <div id="badge-p2" class="badge-completed hidden">✔ 完成</div>
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🍌</div>
+                    <h3 class="text-xl md:text-2xl font-black">一、文意字彙</h3>
+                    <p class="text-sm font-bold opacity-80">單字拼寫測驗</p>
+                    <div id="prog-p2" class="mt-2 text-xs font-black bg-pink-100 text-pink-700 px-3 py-1 rounded-full shadow-inner">進度: 0 / 10 題</div>
+                </div>
+
+                <!-- Menu Card 2: 單題測驗 -->
+                <div onclick="openView('view-part3')" class="menu-card macaron-blue rounded-3xl p-4 md:p-6 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2">
+                    <div id="badge-p3" class="badge-completed hidden">✔ 完成</div>
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🪄</div>
+                    <h3 class="text-xl md:text-2xl font-black">二、單題測驗</h3>
+                    <p class="text-sm font-bold opacity-80">語法與對話</p>
+                    <div id="prog-p3" class="mt-2 text-xs font-black bg-blue-100 text-blue-700 px-3 py-1 rounded-full shadow-inner">進度: 0 / 20 題</div>
+                </div>
+                
+                <!-- Menu Card 3: 題組測驗 -->
+                <div onclick="openView('view-part4')" class="menu-card macaron-green rounded-3xl p-4 md:p-6 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2">
+                    <div id="badge-p4" class="badge-completed hidden">✔ 完成</div>
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🦕</div>
+                    <h3 class="text-xl md:text-2xl font-black">三、題組測驗</h3>
+                    <p class="text-sm font-bold opacity-80">閱讀與克漏字</p>
+                    <div id="prog-p4" class="mt-2 text-xs font-black bg-green-100 text-green-700 px-3 py-1 rounded-full shadow-inner">進度: 0 / 16 題</div>
+                </div>
+
+                <!-- Menu Card 4: 翻譯測驗 -->
+                <div onclick="openView('view-part5')" class="menu-card macaron-teal rounded-3xl p-4 md:p-6 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2">
+                    <div id="badge-p5" class="badge-completed hidden">✔ 完成</div>
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">✍️</div>
+                    <h3 class="text-xl md:text-2xl font-black">四、翻譯填空</h3>
+                    <p class="text-sm font-bold opacity-80">依提示作答</p>
+                    <div id="prog-p5" class="mt-2 text-xs font-black bg-teal-100 text-teal-800 px-3 py-1 rounded-full shadow-inner">進度: 0 / 4 題</div>
+                </div>
+                
+                <!-- Menu Card 5: 錯題魔法書 -->
+                <div onclick="openView('view-errors')" class="menu-card macaron-yellow rounded-3xl p-4 md:p-6 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2">
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🩹</div>
+                    <h3 class="text-xl md:text-2xl font-black">錯題魔法書</h3>
+                    <p class="text-sm font-bold opacity-80">角落生物複習</p>
+                    <div id="prog-err" class="mt-2 text-xs font-black bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full shadow-inner">待複習: 0 題</div>
+                </div>
+                
+                <!-- Menu Card 6: 秘笈心智圖 -->
+                <div onclick="openView('view-keypoints')" class="menu-card macaron-purple rounded-3xl p-4 md:p-6 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2">
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🗺️</div>
+                    <h3 class="text-xl md:text-2xl font-black">秘笈心智圖</h3>
+                    <p class="text-sm font-bold opacity-80">文法重點整理</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- UI: 一、文意字彙 -->
+        <section id="view-part2" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-gray-700 font-bold flex items-center gap-2 transition-all hover:bg-pink-50 border border-gray-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-4 border-m-pink mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-pink px-4 py-2 rounded-xl inline-flex text-pink-900">
+                    🍌 一、文意字彙 (10%) (每題1分)
+                </h2>
+                <p class="text-gray-500 mb-2 font-semibold">🔍 根據句意，填入正確的單字 (框內有開頭與結尾的字母提示喔！)</p>
+                <div id="part2-container" class="space-y-8 mt-4">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-gray-700 font-bold inline-flex items-center gap-2 transition-all hover:bg-pink-100 border-2 border-pink-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- UI: 二、單題測驗 -->
+        <section id="view-part3" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-gray-700 font-bold flex items-center gap-2 transition-all hover:bg-blue-50 border border-gray-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-4 border-m-blue mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-blue px-4 py-2 rounded-xl inline-flex text-blue-900">
+                    🪄 二、文法選擇與對話 (40%) (每題2分)
+                </h2>
+                <p class="text-gray-500 mb-6 font-semibold">🔍 偵探小小兵提示：請選出最適合的答案，然後點擊「魔法對答案」按鈕！</p>
+                <div id="part3-container" class="space-y-8 mt-4">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-gray-700 font-bold inline-flex items-center gap-2 transition-all hover:bg-blue-100 border-2 border-blue-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- UI: 三、題組測驗 -->
+        <section id="view-part4" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button id="btn-back-part4" onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-gray-700 font-bold flex items-center gap-2 transition-all hover:bg-green-50 border border-gray-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-4 border-m-green mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-green px-4 py-2 rounded-xl inline-flex text-green-900">
+                    🦕 三、題組測驗 (配合題、克漏字與閱讀)
+                </h2>
+                
+                <div id="part4-menu" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 fade-in">
+                    <!-- Dynamic Passages Menu -->
+                </div>
+
+                <div id="part4-content" class="hidden mt-4 space-y-10 fade-in">
+                    <!-- Dynamic Passage Content -->
+                </div>
+            </div>
+            
+            <div id="bottom-back-part4" class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-gray-700 font-bold inline-flex items-center gap-2 transition-all hover:bg-green-100 border-2 border-green-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- UI: 四、翻譯測驗 -->
+        <section id="view-part5" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-gray-700 font-bold flex items-center gap-2 transition-all hover:bg-teal-50 border border-gray-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-4 border-m-teal mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-teal px-4 py-2 rounded-xl inline-flex">
+                    ✍️ 四、翻譯填空 (5%) (每題1~2分)
+                </h2>
+                <p class="text-gray-500 mb-6 font-semibold">🔍 翻譯講求精確！請依據提示完成句子，完成後點擊「魔法對答案」喔！</p>
+                <div id="part5-container" class="space-y-8 mt-4">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-gray-700 font-bold inline-flex items-center gap-2 transition-all hover:bg-teal-100 border-2 border-teal-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- Tab: Error Book -->
+        <section id="view-errors" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-gray-700 font-bold flex items-center gap-2 transition-all hover:bg-yellow-50 border border-gray-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-4 border-m-yellow mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-yellow px-4 py-2 rounded-xl inline-flex text-yellow-900">
+                    🩹 錯題魔法書 (Error Book)
+                </h2>
+                <p class="mb-4 font-semibold text-gray-600">這裡收集了你在測驗中答錯的題目。重新複習後點擊「我學會了」來消除錯題吧！🐻</p>
+                <div id="errors-container" class="space-y-6">
+                    <div class="text-center py-10 text-gray-400 font-bold text-xl">
+                        ✨ 太棒了！目前沒有錯題喔！繼續保持魔法能量！✨
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-gray-700 font-bold inline-flex items-center gap-2 transition-all hover:bg-yellow-100 border-2 border-yellow-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- Tab: Key Points -->
+        <section id="view-keypoints" class="app-view hidden fade-in max-w-5xl mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <button onclick="openView('view-home')" class="px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-gray-700 font-bold flex items-center gap-2 transition-all hover:bg-purple-50 border border-gray-100">
+                    ⬅️ 返回魔法大廳
+                </button>
+                <button id="download-pdf-btn" onclick="downloadGrammarPDF()" class="px-5 py-2.5 bg-purple-500 hover:bg-purple-600 text-white font-bold rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2 border-2 border-purple-300">
+                    📥 一鍵下載 PDF 秘笈
+                </button>
+            </div>
+            
+            <div id="grammar-export-area" class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-4 border-m-purple mb-6">
+                <div class="text-center mb-10 relative">
+                    <div class="inline-block bg-white border-4 border-purple-200 rounded-3xl px-8 py-4 shadow-sm relative z-10">
+                        <h2 class="text-2xl md:text-3xl font-black text-purple-800 flex items-center gap-3">
+                            🗺️ 魔法文法秘笈 
+                            <span class="bg-purple-100 text-purple-600 text-sm px-3 py-1 rounded-full align-middle">八下 核心</span>
+                        </h2>
+                    </div>
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-purple-100 -z-0 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-6 mt-4">
+                    
+                    <!-- Branch 1: 比較級與最高級 -->
+                    <div class="bg-pink-50 border-t-4 border-pink-400 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">📏</div>
+                        <h3 class="font-bold text-xl mb-4 text-pink-900 text-center mt-3">比較級與最高級</h3>
+                        <div class="space-y-3">
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100">
+                                <p class="text-sm font-bold text-pink-600 mb-1">✅ 比較級 (A 比 B...)</p>
+                                <p class="text-gray-700 text-xs font-semibold tracking-wide">A + be/V + adj/adv比較級 + than B</p>
+                                <p class="text-xs text-pink-700 mt-2 bg-pink-50 p-1.5 rounded">例：Vivian is <b>prettier</b> than Linda.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100">
+                                <p class="text-sm font-bold text-pink-600 mb-1">🏆 最高級 (最...的)</p>
+                                <p class="text-gray-700 text-xs font-semibold tracking-wide">the + adj/adv最高級 + (in/of...)</p>
+                                <p class="text-xs text-pink-700 mt-2 bg-pink-50 p-1.5 rounded">例：I'm <b>the oldest</b> of the twelve girls.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch 2: 比較級代替最高級 -->
+                    <div class="bg-orange-50 border-t-4 border-orange-400 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">🏔️</div>
+                        <h3 class="font-bold text-xl mb-4 text-orange-900 text-center mt-3">比較級代替最高級</h3>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-orange-100 h-[calc(100%-3rem)] flex flex-col justify-center">
+                            <div class="text-xs text-gray-700 font-bold mb-3 border-b-2 border-orange-50 pb-2">
+                                表達「A 是群體中最...」時，除了最高級，也可以用比較級！
+                            </div>
+                            <p class="text-sm font-black text-orange-800 mb-1">A + 比較級 + than + ...</p>
+                            <ul class="text-xs text-orange-700 space-y-2 mt-2 list-disc pl-4 font-medium">
+                                <li>any other + <span class="text-red-500 font-bold">單數名詞</span></li>
+                                <li>all the other + <span class="text-blue-500 font-bold">複數名詞</span></li>
+                            </ul>
+                            <p class="text-[11px] text-gray-600 bg-orange-100 p-2 rounded mt-3">
+                                例：Ohtani is more popular than <b>all the other baseball players</b>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Branch 3: 連綴動詞 -->
+                    <div class="bg-green-50 border-t-4 border-green-400 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">👀</div>
+                        <h3 class="font-bold text-xl mb-4 text-green-900 text-center mt-3">連綴動詞</h3>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-green-100 space-y-3 h-[calc(100%-3rem)]">
+                            <div class="bg-green-100 text-green-800 p-2 rounded-xl text-center font-bold text-xs shadow-inner">
+                                連綴動詞 + 形容詞 (絕不可加ly)
+                            </div>
+                            <ul class="text-xs text-gray-700 space-y-2 list-disc pl-4 font-medium">
+                                <li><b>感官：</b>look, sound, smell, taste, feel<br><span class="text-gray-500 text-[10px]">The garbage smells terrible.</span></li>
+                                <li><b>變化：</b>get, become, turn, grow<br><span class="text-gray-500 text-[10px]">Mom got very angry.</span></li>
+                            </ul>
+                            <div class="border-t-2 border-green-50 pt-2 text-xs font-bold text-green-800">
+                                🌟 加上 like 時，後面接「名詞」：<br>
+                                <span class="font-normal text-[11px]">It looks <b>like rain</b>. / She looks <b>like her father</b>.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch 4: 詢問長相等問句解密 -->
+                    <div class="bg-purple-50 border-t-4 border-purple-400 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">🤔</div>
+                        <h3 class="font-bold text-xl mb-4 text-purple-900 text-center mt-3">詢問長相/感覺問句</h3>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-purple-100 space-y-4 h-[calc(100%-3rem)] flex flex-col justify-center">
+                            <div class="border-l-4 border-purple-400 pl-3">
+                                <p class="text-sm font-bold text-purple-800">用 How 問 (不加 like)</p>
+                                <p class="text-xs text-gray-600 font-medium">How does Helen look?<br><span class="text-gray-500 text-[10px]">(Helen 看起來如何？)</span></p>
+                            </div>
+                            <div class="border-l-4 border-purple-400 pl-3">
+                                <p class="text-sm font-bold text-purple-800">用 What 問 (必須加 like)</p>
+                                <p class="text-xs text-gray-600 font-medium">What does Helen look <b>like</b>?<br><span class="text-gray-500 text-[10px]">(Helen 長得像什麼樣子？)</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch 5: 反身代名詞 -->
+                    <div class="bg-blue-50 border-t-4 border-blue-400 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">🪞</div>
+                        <h3 class="font-bold text-xl mb-4 text-blue-900 text-center mt-3">反身代名詞</h3>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-blue-100 h-[calc(100%-3rem)] flex flex-col justify-between">
+                            <p class="text-xs text-gray-700 font-medium mb-2">主詞與受詞為同一人時使用 (myself, yourself...)</p>
+                            <div class="space-y-2">
+                                <p class="text-sm font-bold text-blue-800 border-b-2 border-blue-50 pb-1">🌟 必考日常片語：</p>
+                                <p class="text-[11px] text-blue-700 bg-blue-50 p-1.5 rounded"><b>take care of oneself</b> (照顧好自己)</p>
+                                <p class="text-[11px] text-blue-700 bg-blue-50 p-1.5 rounded"><b>help oneself to...</b> (自行取用...食物)</p>
+                                <p class="text-[11px] text-blue-700 bg-blue-50 p-1.5 rounded"><b>enjoy oneself</b> (玩得開心)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch 6: 實用特殊片語與代名詞 -->
+                    <div class="bg-indigo-50 border-t-4 border-indigo-400 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">✨</div>
+                        <h3 class="font-bold text-xl mb-4 text-indigo-900 text-center mt-3">其他魔法要點</h3>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-indigo-100 h-[calc(100%-3rem)] flex flex-col gap-3">
+                            <div class="text-left bg-gray-50 p-2.5 rounded-xl border border-gray-100">
+                                <p class="text-[13px] font-black text-indigo-800 mb-1">as + 原級(adj/adv) + as</p>
+                                <p class="text-[11px] text-indigo-700 font-medium">例：Jerry is <b>as tall as</b> his father. (跟...一樣高)</p>
+                                <p class="text-[11px] text-indigo-700 font-medium">例：<b>as soon as possible</b> (盡快)</p>
+                            </div>
+                            <div class="text-left bg-gray-50 p-2.5 rounded-xl border border-gray-100">
+                                <p class="text-[13px] font-black text-indigo-800 mb-1">代名詞 One / Ones</p>
+                                <p class="text-[11px] text-indigo-700 font-medium">代替前面提過「同類但非同一個」的名詞。</p>
+                                <p class="text-[10px] text-gray-500 mt-1">例：our seats are bigger than the old <b>ones</b>. (指代複數的seats)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End of PDF export area -->
+            
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-gray-700 font-bold inline-flex items-center gap-2 transition-all hover:bg-purple-100 border-2 border-purple-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let progress = { p2: new Set(), p3: new Set(), p4: new Set(), p5: new Set() };
+        const TOTAL_P2 = 10;
+        const TOTAL_P3 = 20;
+        const TOTAL_P4 = 16; 
+        const TOTAL_P5 = 4;
+
+        function updateProgressUI() {
+            document.getElementById('prog-p2').innerText = `進度: ${progress.p2.size} / ${TOTAL_P2} 題`;
+            document.getElementById('prog-p3').innerText = `進度: ${progress.p3.size} / ${TOTAL_P3} 題`;
+            document.getElementById('prog-p4').innerText = `進度: ${progress.p4.size} / 15 題`; // 15 checkable actions
+            document.getElementById('prog-p5').innerText = `進度: ${progress.p5.size} / ${TOTAL_P5} 題`;
+            document.getElementById('prog-err').innerText = `待複習: ${errorBook.length} 題`;
+
+            if(progress.p2.size === TOTAL_P2) document.getElementById('badge-p2').classList.remove('hidden');
+            if(progress.p3.size === TOTAL_P3) document.getElementById('badge-p3').classList.remove('hidden');
+            if(progress.p4.size >= 15) document.getElementById('badge-p4').classList.remove('hidden');
+            if(progress.p5.size === TOTAL_P5) document.getElementById('badge-p5').classList.remove('hidden');
+        }
+
+        // Part 2: Vocab (112 8th grade Q1-10)
+        const part2Data = [
+            { id: "1", textHtml: `1. We had a tour in Taipei last weekend. It's really <input type='text' id='p2-1' placeholder='c _ _ _ _ _ _ _ t' class='magic-input p-2 w-44 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'> to go around by metro.`, answers: { 'p2-1': 'convenient' }, exp: "convenient (方便的)。搭捷運到處走很方便。" },
+            { id: "2", textHtml: `2. I ate some toast with <input type='text' id='p2-2' placeholder='b _ _ _ _ r' class='magic-input p-2 w-32 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'> for breakfast.`, answers: { 'p2-2': 'butter' }, exp: "butter (奶油)。吃吐司配奶油。" },
+            { id: "3", textHtml: `3. Amber treated me to a <input type='text' id='p2-3' placeholder='d _ _ _ _ _ _ _ s' class='magic-input p-2 w-44 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'> meal at a nice restaurant.`, answers: { 'p2-3': 'delicious' }, exp: "delicious (美味的)。在好餐廳請吃美味的一餐。" },
+            { id: "4", textHtml: `4. I ordered a cheeseburger and a <input type='text' id='p2-4' placeholder='m _ _ _ _ m' class='magic-input p-2 w-36 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'> coke for my lunch.`, answers: { 'p2-4': 'medium' }, exp: "medium (中杯的/中等的)。點起司堡配中杯可樂。" },
+            { id: "5", textHtml: `5. Red fire ants are the most <input type='text' id='p2-5' placeholder='d _ _ _ _ _ _ _ s' class='magic-input p-2 w-44 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'> of all ants.`, answers: { 'p2-5': 'dangerous' }, exp: "dangerous (危險的)。紅火蟻是所有螞蟻中最危險的。" },
+            { id: "6", textHtml: `6. So many years passed by; that father never got over the <input type='text' id='p2-6' placeholder='d _ _ _ h' class='magic-input p-2 w-32 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'> of his son.`, answers: { 'p2-6': 'death' }, exp: "death (死亡)。父親無法走出兒子死亡的傷痛。" },
+            { id: "7", textHtml: `7. Let's not swim in the lake. The water is <input type='text' id='p2-7' placeholder='d _ _ p' class='magic-input p-2 w-28 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'>.`, answers: { 'p2-7': 'deep' }, exp: "deep (深的)。湖水很深，別在那游泳。" },
+            { id: "8", textHtml: `8. You can place your eating tableware on the <input type='text' id='p2-8' placeholder='ch _ _ _ _ _ cks' class='magic-input p-2 w-48 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'> rest to keep them from rolling off the table.<br><span class="text-sm text-gray-500 font-normal inline-block mt-2">📝 提示：tableware 餐具</span>`, answers: { 'p2-8': 'chopsticks' }, exp: "chopsticks (筷子)。放在筷架上避免滾落。" },
+            { id: "9", textHtml: `9. Spiders have eight feet, so they are not <input type='text' id='p2-9' placeholder='i _ _ _ _ ts' class='magic-input p-2 w-36 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'>.`, answers: { 'p2-9': 'insects' }, exp: "insects (昆蟲)。昆蟲只有六隻腳，蜘蛛有八隻腳，所以蜘蛛不是昆蟲。" },
+            { id: "10", textHtml: `10. The teacher asked the students to make <input type='text' id='p2-10' placeholder='t _ _ ms' class='magic-input p-2 w-32 text-center rounded-lg bg-pink-50 border-b-2 border-pink-400 text-pink-700 font-bold focus:outline-none' autocomplete='off'> in PE class. They'll have group activities.`, answers: { 'p2-10': 'teams' }, exp: "teams (隊伍)。老師要求學生在體育課分組/組隊。" }
+        ];
+
+        // Part 3: Single Choice (112 8th grade Q11-30)
+        const part3Data = [
+            { id: 11, q: `Rene: ____ does Helen look _____?<br>Robert: She looks good but a little tired.`, options: ["(A) How; like", "(B) How; X", "(C) What; like", "(D) What; X"], ans: 1, exp: "回答是「看起來不錯但有點累(looks good but tired)」，是在問「狀況/感覺」。詢問看起來如何用 How does she look? 不加 like。若用 What 問，才需要加 like (指長相)。" },
+            { id: 12, q: `Jerry is as ____ as his father.`, options: ["(A) tall", "(B) taller", "(C) the taller", "(D) the tallest"], ans: 0, exp: "as...as 中間必須放形容詞或副詞的「原級」，故選 (A) tall。" },
+            { id: 13, q: `That poor kid's clothes are ____ than any other ones. He needs help.`, options: ["(A) bad", "(B) good", "(C) better", "(D) worse"], ans: 3, exp: "句子裡有 than，必須搭配比較級。選項中只有 better 和 worse 是比較級，但依據語意「那可憐孩子的衣服...他需要幫忙」，代表衣服比其他人「更糟」，故選 (D) worse。" },
+            { id: 14, q: `This must be ____ movie of the year.`, options: ["(A) bad", "(B) more popular", "(C) the more popular", "(D) the most popular"], ans: 3, exp: "「of the year (這一年之中)」代表這是特定範圍內的最...，須使用最高級，故選 (D) the most popular。" },
+            { id: 15, q: `When I studied in the US, my mom told me to take care of ____.`, options: ["(A) myself", "(B) herself", "(C) yourself", "(D) ourselves"], ans: 0, exp: "「我(I)」去美國讀書，媽媽告訴「我(me)」要照顧好「我自己(myself)」。主詞與受詞同一人，使用反身代名詞 myself。" },
+            { id: 16, q: `We changed new desks and chairs this semester. Now our seats are bigger than the old ____.<br><span class="text-sm text-gray-500 font-normal inline-block mt-2">📝 提示：seat 座位</span>`, options: ["(A) that", "(B) those", "(C) one", "(D) ones"], ans: 3, exp: "我們的座位 (seats，複數) 比舊的座位 (seats) 大。為避免重複，使用代名詞 ones 來代替前面的複數名詞 seats。" },
+            { id: 17, q: `Who is the ____ one to leave the classroom? The door is not locked!<br><span class="text-sm text-gray-500 font-normal inline-block mt-2">📝 提示：lock 鎖</span>`, options: ["(A) last", "(B) later", "(C) latest", "(D) lately"], ans: 0, exp: "「誰是『最後一個(the last)』離開教室的人？門沒鎖！」選 (A) last 最符合語意。latest 通常指「最新的/最近的」。" },
+            { id: 18, q: `The last five years, Miranda just went through the hardest time in life. Her face is full of lines and she looks ____ than she really is.`, options: ["(A) very old", "(B) so young", "(C) much older", "(D) even younger"], ans: 2, exp: "她臉上充滿皺紋(lines)，且後面有 than，代表她看起來比實際年齡「老很多」。比較級前可以用 much, even 修飾，故選 (C) much older。" },
+            { id: 19, q: `There ____ than twenty clubs in our school. Which one would you like to join?`, options: ["(A) will be most", "(B) will have more", "(C) is going to have most", "(D) are going to be more"], ans: 3, exp: "There is/are (有...) 的未來式是 There will be 或 There is/are going to be。選項中有 than，代表要用比較級 more。主詞 clubs 是複數，故選 (D) are going to be more。" },
+            { id: 20, q: `Look at the heavy clouds. It looks like ____. Remember to take an umbrella with you.`, options: ["(A) raining", "(B) rainy", "(C) rains", "(D) rain"], ans: 3, exp: "連綴動詞 look 後面若加上 like，則必須接「名詞」。選項中 rain 當名詞用 (雨)，「looks like rain」為常用語意指「看樣子要下雨了」，故選 (D)。" },
+            { id: 21, q: `Mom ____ angry when she saw my bad grades.`, options: ["(A) will turn", "(B) looks like", "(C) got very", "(D) is becoming"], ans: 2, exp: "從後面的 saw (過去式) 可知這句話發生在過去，只有 (C) got very (get的過去式) 是過去式的連綴動詞，語意為「變得很生氣」。" },
+            { id: 22, q: `Vivian is ____ than Linda or Jenny, but she is ____.`, options: ["(A) the prettier; friendly", "(B) the prettiest; more friendly", "(C) a lot prettier; the least friendly", "(D) much prettier; the less friendly"], ans: 2, exp: "第一格 Vivian 與 Linda 比較，或是與 Jenny 比較 (A or B)，用比較級 a lot/much prettier。第二格「但她是最不友善的」，因為提到三個人(Vivian, Linda, Jenny)，所以用最高級 the least friendly。綜合選 (C)。" },
+            { id: 23, q: `Few other students in the music class learned the violin here ____ than Chelsea; only Natalie and Olivia started the lessons here before her.`, options: ["(A) later", "(B) sooner", "(C) longer", "(D) worse"], ans: 2, exp: "「只有兩人比她早開始學」，這代表 Chelsea 學的時間比幾乎所有人都還要「長」。也就是「很少有其他學生學得比 Chelsea <b>更久 (longer)</b>」，故選 (C)。" },
+            { id: 24, q: `Samuel: Mom, don't ask me to take out the trash, please. It ____ terrible.`, options: ["(A) feels", "(B) smells", "(C) sounds", "(D) tastes"], ans: 1, exp: "垃圾 (the trash) 應該是「聞起來 (smells)」很糟糕，故選 (B)。" },
+            { id: 25, q: `On Easter, people often hold the egg hunt. Adults hide eggs, and children ____ them.`, options: ["(A) look", "(B) look for", "(C) look at", "(D) look like"], ans: 1, exp: "大人藏彩蛋，小孩負責「尋找」。look for 意思是「尋找」，故選 (B)。" },
+            { id: 26, q: `Most of my classmates are younger than I am. I'm ____ of the twelve girls in my class.`, options: ["(A) older", "(B) the oldest", "(C) the older", "(D) as old as"], ans: 1, exp: "「of the twelve girls (在12個女孩之中)」為三人以上的群體範圍，必須使用最高級，故選 (B) the oldest。" },
+            { id: 27, q: `I think the road ends here; it won't go any ____. Shouldn't we turn back? <span class='inline-block bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded ml-2 shadow-sm border border-blue-200 align-middle'>會考題</span>`, options: ["(A) farther", "(B) closer", "(C) faster", "(D) longer"], ans: 0, exp: "「路在這裡到了盡頭；它不會再更『遠 (farther)』了。」far 的比較級為 farther (指實際距離更遠)，故選 (A)。" },
+            { id: 28, q: `Hurry up! We're going to miss the bus. You're really ____.`, options: ["(A) as slow as a turtle", "(B) as cold as ice", "(C) as warm as toast", "(D) as busy as a bee"], ans: 0, exp: "「快一點！我們快錯過公車了。你真的『慢得像烏龜 (as slow as a turtle)』。」故選 (A)。" },
+            { id: 29, q: `A: Good morning, sir. May I take your order?<br>B: ____ <span class='text-red-600 font-bold'>(Choose the wrong answer.)</span>`, options: ["(A) Not yet. Another minute, please.", "(B) Of course. What's today's special?", "(C) Okay. How would you like your steak?", "(D) Yes. I'd like the pumpkin pie with ice cream."], ans: 2, exp: "服務生問「我可以幫您點餐了嗎？」。(A) 還沒，再等一分鐘 (合理)；(B) 當然，今日特餐是？ (合理)；(D) 是的，我要南瓜派 (合理)。(C) 好的，你的牛排要幾分熟？ (顧客不會反問服務生牛排要幾分熟)，故這是不合理的回答，選 (C)。" },
+            { id: 30, q: `I think Shohei Ohtani is the most popular baseball player in the sports world. It means that ____.`, options: ["(A) in my mind, Shohei Ohtani is the least popular baseball player of all.", "(B) in my mind, no other baseball players are less popular than Shohei Ohtani.", "(C) in my mind, no other baseball players are more popular than Shohei Ohtani.", "(D) in my mind, Shohei Ohtani is not as popular as all the other baseball players."], ans: 2, exp: "大谷翔平是「最受歡迎的」。這等同於「沒有其他棒球選手比他『更受歡迎 (more popular)』」，即 No other baseball players are more popular than...，故選 (C)。" }
+        ];
+
+        // Part 4: Reading & Cloze (112 8th Grade Q31-45)
+        const part4Data = [
+            {
+                isCloze: true,
+                passage: `<h3 class='text-xl font-bold text-green-800 mb-3 border-b-2 border-green-200 pb-2 flex items-center gap-2'>
+                    <span>A. 配合題</span>
+                    <span class='inline-block bg-green-100 text-green-700 text-sm px-2 py-0.5 rounded shadow-sm border border-green-200 font-normal'>單字片語</span>
+                </h3>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-green-200 mb-5 text-sm font-bold text-gray-700 grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <div>(A) at least</div><div>(B) at most</div><div>(C) help yourself</div><div>(D) enjoy yourself</div><div>(E) behave yourself</div><div>(F) as soon as possible</div><div class="col-span-2">(G) make yourself at home</div>
+                </div>
+                
+                <div class='flex gap-3 mb-4 leading-loose'>
+                    <div class='font-bold whitespace-nowrap text-gray-800'>31.</div>
+                    <div class='flex-grow'>Okay, kids, now it's your turn to get your cookies. Everyone can only take three 
+                    <select id="cloze-31" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                        <option value="">請選擇</option><option value="A">(A) at least</option><option value="B">(B) at most</option><option value="C">(C) help yourself</option><option value="D">(D) enjoy yourself</option><option value="E">(E) behave yourself</option><option value="F">(F) as soon as possible</option><option value="G">(G) make yourself at home</option>
+                    </select>.</div>
+                </div>
+                
+                <div class='flex gap-3 mb-4 leading-loose'>
+                    <div class='font-bold whitespace-nowrap text-gray-800'>32.</div>
+                    <div class='flex-grow'>
+                        <span class='font-bold text-blue-700'>Mr. Taylor:</span> Your summer camp will be fun. Baby, just 
+                        <select id="cloze-32" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                            <option value="">請選擇</option><option value="A">(A) at least</option><option value="B">(B) at most</option><option value="C">(C) help yourself</option><option value="D">(D) enjoy yourself</option><option value="E">(E) behave yourself</option><option value="F">(F) as soon as possible</option><option value="G">(G) make yourself at home</option>
+                        </select>.<br>
+                        <span class='font-bold text-pink-700'>Bella:</span> Thank you, Daddy.
+                    </div>
+                </div>
+                
+                <div class='flex gap-3 mb-4 leading-loose'>
+                    <div class='font-bold whitespace-nowrap text-gray-800'>33.</div>
+                    <div class='flex-grow'>Our teacher told us to finish the report 
+                    <select id="cloze-33" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                        <option value="">請選擇</option><option value="A">(A) at least</option><option value="B">(B) at most</option><option value="C">(C) help yourself</option><option value="D">(D) enjoy yourself</option><option value="E">(E) behave yourself</option><option value="F">(F) as soon as possible</option><option value="G">(G) make yourself at home</option>
+                    </select>, or we may fail on this subject.</div>
+                </div>
+                
+                <div class='flex gap-3 mb-4 leading-loose'>
+                    <div class='font-bold whitespace-nowrap text-gray-800'>34.</div>
+                    <div class='flex-grow'>
+                        Wesley never shares any housework in his family. His mom says he is the laziest one.<br>
+                        <span class='text-gray-600'>His brother 
+                        <select id="cloze-34" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                            <option value="">請選擇</option><option value="A">(A) at least</option><option value="B">(B) at most</option><option value="C">(C) help yourself</option><option value="D">(D) enjoy yourself</option><option value="E">(E) behave yourself</option><option value="F">(F) as soon as possible</option><option value="G">(G) make yourself at home</option>
+                        </select> walks the dog sometimes.</span>
+                    </div>
+                </div>
+                
+                <div class='flex gap-3 mb-4 leading-loose'>
+                    <div class='font-bold whitespace-nowrap text-gray-800'>35.</div>
+                    <div class='flex-grow'>
+                        <span class='font-bold text-blue-700'>Ryan:</span> Ms. Wilson, may I have a cupcake?<br>
+                        <span class='font-bold text-pink-700'>Ms. Wilson:</span> Sure, 
+                        <select id="cloze-35" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                            <option value="">請選擇</option><option value="A">(A) at least</option><option value="B">(B) at most</option><option value="C">(C) help yourself</option><option value="D">(D) enjoy yourself</option><option value="E">(E) behave yourself</option><option value="F">(F) as soon as possible</option><option value="G">(G) make yourself at home</option>
+                        </select> to the food and drink.
+                    </div>
+                </div>
+                
+                <div class='mt-5 p-3 bg-green-100/50 border border-green-200 rounded-lg text-sm text-green-800 font-semibold leading-relaxed'>📝 <b>單字補給站：</b><br>or: 否則</div>
+                <div class="mt-6 border-t-2 border-green-200 pt-6 flex gap-3 flex-wrap">
+                    <button onclick="checkGenericCloze(0, this)" class="px-6 py-2 bg-green-400 hover:bg-green-500 text-white font-bold rounded-full transition-colors flex items-center gap-2">✨ 檢驗魔藥</button>
+                    <button onclick="showAnswerCloze(0)" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold rounded-full transition-colors flex items-center gap-2">👀 顯示答案</button>
+                    <div id="cloze-res-0" class="mt-4 hidden p-4 rounded-xl font-bold w-full"></div>
+                </div>`,
+                clozeAnswers: {
+                    'cloze-31': { ans: 'B', fullAns: '(B) at most', exp: '每個人「最多(at most)」只能拿三片餅乾。' },
+                    'cloze-32': { ans: 'D', fullAns: '(D) enjoy yourself', exp: '夏令營會很有趣，寶貝只要「好好享受/玩得開心(enjoy yourself)」就好。' },
+                    'cloze-33': { ans: 'F', fullAns: '(F) as soon as possible', exp: '老師要我們「盡快(as soon as possible)」完成報告，否則這科可能會不及格。' },
+                    'cloze-34': { ans: 'A', fullAns: '(A) at least', exp: 'Wesley從不幫忙做家事是最懶的。他的弟弟「至少(at least)」有時候會去遛狗。' },
+                    'cloze-35': { ans: 'C', fullAns: '(C) help yourself', exp: '問老師可不可以拿杯子蛋糕，老師回答「當然，食物跟飲料『請自行取用』(help yourself)」。' }
+                }, questions: []
+            },
+            {
+                isCloze: true,
+                passage: `<h3 class='text-xl font-bold text-green-800 mb-3 border-b-2 border-green-200 pb-2 flex items-center gap-2'>
+                    <span>B. 克漏字測驗</span>
+                    <span class='inline-block bg-green-100 text-green-700 text-sm px-2 py-0.5 rounded shadow-sm border border-green-200 font-normal'>取材自 Live ABC</span>
+                </h3>
+                <p class='mb-3 leading-loose indent-8'>James and Tiffany are at a self-photo studio. After looking at the latest photo, James says he doesn't think it 
+                <select id="cloze-36" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                    <option value="">請選擇(36)</option><option value="A">(A) turned on</option><option value="B">(B) turned out</option><option value="C">(C) turned down</option><option value="D">(D) turned right</option>
+                </select> well. He wants to take another one. They still have time left to do it. Tiffany is worried that it will be too 
+                <select id="cloze-37" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                    <option value="">請選擇(37)</option><option value="A">(A) social</option><option value="B">(B) unique</option><option value="C">(C) pleasant</option><option value="D">(D) expensive</option>
+                </select>. She thinks that they have lots of photos already. James is not worried at all. He tells Tiffany that they can take 
+                <select id="cloze-38" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                    <option value="">請選擇(38)</option><option value="A">(A) as many / as</option><option value="B">(B) as much / as</option><option value="C">(C) so many / than</option><option value="D">(D) so much / than</option>
+                </select> photos <span class='font-bold text-gray-500 mx-1 tracking-widest'>____(38)____</span> they want. He lets her know that they're 
+                <select id="cloze-39" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                    <option value="">請選擇(39)</option><option value="A">(A) paying</option><option value="B">(B) taking</option><option value="C">(C) costing</option><option value="D">(D) spending</option>
+                </select> for the time, not for how many photos they take. The photos can either be saved on a USB drive 
+                <select id="cloze-40" class="p-1 rounded-lg bg-white border-2 border-green-300 text-green-800 font-bold focus:outline-none mx-1">
+                    <option value="">請選擇(40)</option><option value="A">(A) so</option><option value="B">(B) or</option><option value="C">(C) and</option><option value="D">(D) but</option>
+                </select> be emailed to them.</p>
+                <div class="mt-6 border-t-2 border-green-200 pt-6 flex gap-3 flex-wrap">
+                    <button onclick="checkGenericCloze(1, this)" class="px-6 py-2 bg-green-400 hover:bg-green-500 text-white font-bold rounded-full transition-colors flex items-center gap-2">✨ 檢驗魔藥</button>
+                    <button onclick="showAnswerCloze(1)" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold rounded-full transition-colors flex items-center gap-2">👀 顯示答案</button>
+                    <div id="cloze-res-1" class="mt-4 hidden p-4 rounded-xl font-bold w-full"></div>
+                </div>`,
+                clozeAnswers: {
+                    'cloze-36': { ans: 'B', fullAns: '(B) turned out', exp: 'turn out well 意指「結果出來很好」。他不覺得照片拍出來結果好。' },
+                    'cloze-37': { ans: 'D', fullAns: '(D) expensive', exp: 'Tiffany 擔心會太「貴 (expensive)」，因為他們已經拍很多張了。' },
+                    'cloze-38': { ans: 'A', fullAns: '(A) as many / as', exp: 'photos 是可數名詞，所以要用 many。as many photos as they want (像他們想要的一樣多)。這是一個選擇同時填入前後兩個底線喔！' },
+                    'cloze-39': { ans: 'A', fullAns: '(A) paying', exp: '「pay for...」表示為了某物付錢。他們是為「時間」付費，不是為照片數量付費。' },
+                    'cloze-40': { ans: 'B', fullAns: '(B) or', exp: '固定片語「either A or B (不是A就是B)」，照片可以存USB或email給他們。' }
+                }, questions: []
+            },
+            {
+                isCloze: false,
+                passage: `<h3 class='text-xl font-bold text-green-800 mb-3 border-b-2 border-green-200 pb-2'>C. Climate Change</h3>
+                <p class='mb-3 leading-loose indent-8'>Scientists are keeping studying Earth's climate, and their latest findings are eye-opening - our planet is warming up at a super-fast rate compared to the past. Earth heats up faster than ever before.</p>
+                <p class='mb-3 leading-loose indent-8'>According to the most up-to-date study, from the late 19th century, Earth's temperature rises by around 1.2 degrees Celsius (°C). That might not sound like a lot, but for our planet, it's really a big deal! Scientists also found that the rate of warming in the past years is faster than any other time in the last 2,000 years. Yes, you heard that right - faster than when dinosaurs lived on the Earth!</p>
+                <p class='mb-3 leading-loose indent-8'>The reason behind is mostly because of "greenhouse gases". These gases act like a blanket around Earth, keeping heat from the sun and making our planet warmer and warmer. Humans are creating more gases by burning fossil fuels for energy and cutting down forests.</p>
+                <p class='leading-loose indent-8'>Global warming causes the ice at the North and South Poles to melt really fast. It's also making much more storms, wildfires, and other extreme weather worse and stronger all around the world. Mother Nature is telling us to take action to protect our planet. Earth is in a race against time, and we must hurry up to fix the problems before it's too late.</p>
+                <div class='mt-4 p-3 bg-green-100/50 border border-green-200 rounded-lg text-sm text-green-800 font-semibold leading-relaxed'>📝 <b>單字補給站：</b><br>rate: 速率/速度 │ compare: 比較 │ fossil fuel: 化石燃料 │ melt: 融化 │ extreme: 極端的</div>`,
+                questions: [
+                    { id: 41, q: "Which is TRUE?", options: ["(A) Earth's temperature now is as the same as the last 2000 years.", "(B) The rate of warming in the past years is the fastest of all time.", "(C) By planting more trees in the greenhouse, we can create less greenhouse gas.", "(D) Earth's temperature rises more than 2 degrees Celsius from the late 19th century."], ans: 1, exp: "文章第二段指出「the rate of warming in the past years is faster than any other time in the last 2,000 years... faster than when dinosaurs lived on the Earth!」，證明暖化速度是史上最快的，故選 (B)。溫度上升是1.2度，不是超過2度。" },
+                    { id: 42, q: "Who agrees with the main idea of the news?<br><div class='grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-base font-normal'><div class='bg-pink-50 p-4 rounded-xl border-l-4 border-pink-400 shadow-sm'><b class='text-pink-800'>Alice:</b> Eat more vegetables and less meat. Raising animals for food is hurting the Earth because it also creates greenhouse gas.</div><div class='bg-blue-50 p-4 rounded-xl border-l-4 border-blue-400 shadow-sm'><b class='text-blue-800'>Bill:</b> I learned in science class that going green can stop climate change. I want to do my part, just like recycling and using less energy.</div><div class='bg-green-50 p-4 rounded-xl border-l-4 border-green-400 shadow-sm'><b class='text-green-800'>Cindy:</b> Protecting the environments is the best thing to do. We get to save the planet and make it cleaner for our future.</div><div class='bg-yellow-50 p-4 rounded-xl border-l-4 border-yellow-400 shadow-sm'><b class='text-yellow-800'>David:</b> I'm more worried about my own life than the climate change thing. We can't control it. I have better things to do than worry about it.</div></div>", options: ["(A) Alice, Bill, David.", "(B) Bill, Cindy, David.", "(C) Alice, Cindy, David.", "(D) Alice, Bill, Cindy."], ans: 3, exp: "文章主旨在呼籲人類必須趕快採取行動保護地球 (take action to protect our planet)。Alice, Bill, Cindy 都提出了保護地球的做法。但 David 認為這無法控制，他有比擔心氣候變遷更重要的事，他「不認同」文章主旨。排除有 David 的選項，故選 (D)。" }
+                ]
+            },
+            {
+                isCloze: false,
+                passage: `<h3 class='text-xl font-bold text-green-800 mb-3 border-b-2 border-green-200 pb-2 flex items-center gap-2'>
+                    <span>D. Shopping Center's Market Report</span>
+                    <span class='inline-block bg-green-100 text-green-700 text-sm px-2 py-0.5 rounded shadow-sm border border-green-200 font-normal'>改編自會考題</span>
+                </h3>
+                <p class='mb-3 leading-loose indent-8'>Below is part of a new shopping center's market report.</p>
+                <p class='mb-3 leading-loose indent-8'>Our busiest time is weekend afternoons, between 1:30 p.m. and 3:30 p.m. About half the business of the week is done then. So it would be better if we move Weekend's Best Buy from Saturday evening to Saturday afternoon when there may be more shoppers during the sale. We should also think about having more free buses during the weekend, as 75% of the shoppers said, two buses an hour are just not enough.</p>
+                <p class='mb-3 leading-loose indent-8'>Weekend evenings are second busiest, though it is not as good as last season. An interesting fact is that business is better on weekday evenings, usually one hour before closing, than on weekend mornings. Most of the shoppers then are people living near or the working parents going to do their last-minute shopping. They together make up almost 60% of the business on weekday evenings. It might bring in more business if we open half an hour longer during weekdays, until 10:30 p.m.</p>
+                <div class='mt-4 p-3 bg-green-100/50 border border-green-200 rounded-lg text-sm text-green-800 font-semibold leading-relaxed'>📝 <b>單字補給站：</b><br>if: 如果 │ as: 由於 │ make up: 構成、組成 │ likely: 可能 │ suggest: 建議</div>`,
+                questions: [
+                    { id: 43, q: "What does the report say about the shopping center?", options: ["(A) Its business on weekdays is not as good as last season.", "(B) It has a special sale one hour before closing every day.", "(C) Most of the shoppers take the free buses to the shopping center.", "(D) A large part of its shoppers on weekday evenings are working parents."], ans: 3, exp: "文章第二段提到「Most of the shoppers then (on weekday evenings) are people living near or the working parents... They together make up almost 60% (大部分平日晚上的顧客是附近居民或雙薪父母，佔了60%)」，故選 (D)。" },
+                    { id: 44, q: "What does the report NOT suggest?", options: ["(A) Having more free buses for shoppers.", "(B) Changing the opening hours on weekdays.", "(C) Making plans to help weekday morning business.", "(D) Changing the time of the special sale on weekends."], ans: 2, exp: "(A)有提議增加接駁車；(B)有提議平日延長營業半小時；(D)有提議特賣會從晚上改到下午。唯獨沒有提到關於「平日早上 (weekday morning)」的計畫，故選 (C)。" },
+                    { id: 45, q: "Which picture is most likely used in the report? (圓餅圖呈現一周生意佔比)<br><div class='flex flex-col gap-4 mt-4 bg-gray-50 p-4 rounded-xl border border-gray-200 shadow-inner'><div class='flex items-center gap-2'><span class='font-bold text-gray-700 bg-white px-2 py-1 rounded shadow-sm border border-gray-300'>(A) 圖表：</span></div><img src='https://docs.google.com/drawings/d/e/2PACX-1vQ14AZ6a2u7BmazegswsZMYOWKXE8eGOY_5nONYeKZuafOcCH5UjV3188GsOG0gbFwH4vT_PoZOSCul/pub?w=960&h=720' alt='Option A' class='w-full max-w-[200px] rounded-xl shadow-sm'><div class='flex items-center gap-2 mt-4'><span class='font-bold text-gray-700 bg-white px-2 py-1 rounded shadow-sm border border-gray-300'>(B) (C) (D) 圖表：</span></div><img src='https://docs.google.com/drawings/d/e/2PACX-1vRgehkDaBR96hmztxEzXfbv9axh9hnAo9BsQGZe8S6ZNNrQvI-GLFF-NmW4jsUv6pb794uWY-tUAZP0/pub?w=960&h=720' alt='Options BCD' class='w-full max-w-lg rounded-xl shadow-sm'></div>", options: ["(A)", "(B)", "(C)", "(D)"], ans: 1, exp: "依據文章：<br>1. 「About half the business... is done then (weekend afternoon)」(週末下午佔一半)，四個選項都有 48%，無法區分。<br>2. 「Weekend evenings are second busiest」(週末晚上是第二忙的)。<br>3. 「business is better on weekday evenings... than on weekend mornings」(平日晚上 > 週末早上)。<br>故佔比順序為：週末下午(第一) > 週末晚上(第二) > 平日晚上 > 週末早上。<br>觀察 (B) 選項：週末下午 48% > 週末晚上 24% > 平日晚上 15% > 週末早上 10%，完全符合邏輯！" }
+                ]
+            }
+        ];
+
+        // Part 5: Translation (112 8th grade Q46-49)
+        const part5Data = [
+            { 
+                id: 46, 
+                desc: "46. Dr. Mark Post takes cells from animals and then grow them into meat.<br>馬克‧波斯特博士從動物身上抽取細胞，然後將培養成肉類。<br><u>藉由這樣做</u>，就不會有動物<u>失去牠們的生命</u>。",
+                html: "<div class='flex flex-wrap items-center gap-x-2 gap-y-3 mt-3 text-gray-800'><input type='text' id='p5-46-1' class='magic-input p-1 w-40 text-center rounded-lg border-b-2 border-teal-400 bg-teal-50 text-teal-800 focus:outline-none font-bold' placeholder='填入第1個底線'> , no animals <input type='text' id='p5-46-2' class='magic-input p-1 w-48 text-center rounded-lg border-b-2 border-teal-400 bg-teal-50 text-teal-800 focus:outline-none font-bold' placeholder='填入第2個底線'> .</div>",
+                answers: { 'p5-46-1': 'By doing so', 'p5-46-2': 'lose their lives' },
+                ansText: "By doing so, no animals lose their lives.",
+                exp: "「藉由這樣做」的固定用法為 By doing so 或 In this way。「失去生命」為 lose their lives。" 
+            },
+            { 
+                id: 47, 
+                desc: "47. 一切都很完美，直到<u>發生了一件可怕的意外</u>。",
+                html: "<div class='flex flex-wrap items-center gap-x-2 gap-y-3 mt-3 text-gray-800'>Everything was perfect until <input type='text' id='p5-47-1' class='magic-input p-1 flex-grow min-w-[250px] max-w-lg text-center rounded-lg border-b-2 border-teal-400 bg-teal-50 text-teal-800 focus:outline-none font-bold' placeholder='填入底線上的句子...'> .</div>",
+                answers: { 'p5-47-1': 'a terrible accident happened' },
+                ansText: "Everything was perfect until a terrible accident happened.",
+                exp: "可怕的意外 (a terrible accident)，發生 (happened，注意要用過去式與前半句 was 對稱)。" 
+            },
+            { 
+                id: 48, 
+                desc: "48. 突然間，<u>一個大浪打來淹沒 Cody的身上</u>，他開始掙扎。他幾乎快溺亡。",
+                html: "<div class='flex flex-wrap items-center gap-x-2 gap-y-3 mt-3 text-gray-800'><input type='text' id='p5-48-1' class='magic-input p-1 flex-grow min-w-[250px] max-w-lg text-center rounded-lg border-b-2 border-teal-400 bg-teal-50 text-teal-800 focus:outline-none font-bold' placeholder='填入底線上的句子...'> Cody and he started to struggle. He almost drowned.</div>",
+                answers: { 'p5-48-1': 'Suddenly, a big wave washed over' },
+                ansText: "Suddenly, a big wave washed over Cody and he started to struggle. He almost drowned.",
+                exp: "突然間 (Suddenly)，大浪 (a big wave)，打來/淹沒過...的身上用片語 wash over (用過去式 washed)。" 
+            },
+            { 
+                id: 49, 
+                desc: "49. 戶外安全很重要。<u>安全勝過遺憾</u>。<br><span class='text-sm text-gray-500 font-normal'>Outdoor safety is important. (It's... to...)</span>",
+                html: "<div class='flex flex-wrap items-center gap-x-2 gap-y-3 mt-3 text-gray-800'><input type='text' id='p5-49-1' class='magic-input p-1 flex-grow min-w-[250px] max-w-lg text-center rounded-lg border-b-2 border-teal-400 bg-teal-50 text-teal-800 focus:outline-none font-bold' placeholder='輸入完整句子...'></div>",
+                answers: { 'p5-49-1': "It's better to be safe than sorry" },
+                ansText: "It's better to be safe than sorry.",
+                exp: "這是一句課本中非常經典的諺語，「安全勝過遺憾/有備無患」的英文就是 It's better to be safe than sorry." 
+            }
+        ];
+
+        let errorBook = [];
+
+        function playSuccessSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.type = 'triangle'; 
+                const now = ctx.currentTime;
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.1);
+                osc.frequency.setValueAtTime(783.99, now + 0.2);
+                osc.frequency.setValueAtTime(1046.50, now + 0.3);
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.2, now + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+                osc.start(now); osc.stop(now + 0.6);
+            } catch(e) {}
+        }
+
+        function playWrongSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.type = 'sawtooth'; 
+                const now = ctx.currentTime;
+                osc.frequency.setValueAtTime(300, now); 
+                osc.frequency.exponentialRampToValueAtTime(150, now + 0.3); 
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now); osc.stop(now + 0.3);
+            } catch(e) {}
+        }
+
+        function initApp() {
+            renderPart2(); renderPart3(); renderPart4Menu(); renderPart5();
+            updateProgressUI();
+        }
+
+        function openView(viewId) {
+            document.querySelectorAll('#view-home, .app-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(viewId);
+            if(target) { target.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            if (viewId === 'view-part4') closePassage(); 
+            if (viewId === 'view-errors') renderErrorBook();
+        }
+
+        function triggerConfetti(targetBtn) {
+            const rect = targetBtn.getBoundingClientRect();
+            const x = (rect.left + rect.width / 2) / window.innerWidth;
+            const y = (rect.top + rect.height / 2) / window.innerHeight;
+            confetti({ particleCount: 80, spread: 70, origin: { x, y }, colors: ['#FFD1DC', '#AEC6CF', '#C1E1C1', '#FDFD96'] });
+        }
+
+        function downloadGrammarPDF() {
+            const element = document.getElementById('grammar-export-area');
+            const btn = document.getElementById('download-pdf-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '⏳ 魔法施展中，請稍候...'; btn.disabled = true; btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            html2pdf().set({
+                margin: [0.4, 0.4, 0.4, 0.15],
+                filename: '居仁國中_八下_英語文法秘笈.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, windowWidth: 1024 }, 
+                jsPDF: { unit: 'in', format: 'a3', orientation: 'portrait' } 
+            }).from(element).save().then(() => {
+                btn.innerHTML = originalText; btn.disabled = false; btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                playSuccessSound();
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 }, colors: ['#E6E6FA', '#FFD1DC', '#AEC6CF'] });
+            }).catch(() => {
+                btn.innerHTML = originalText; btn.disabled = false; btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                alert("哎呀！魔法失靈了，請稍後再試。");
+            });
+        }
+
+        // --- Part 5: Translation Logic --- //
+        function renderPart5() {
+            const container = document.getElementById('part5-container');
+            part5Data.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-2xl bg-white border-2 border-m-teal shadow-sm relative";
+                card.innerHTML = `
+                    <div class="text-xl font-bold text-gray-800 leading-relaxed">${q.desc}</div>
+                    ${q.html}
+                    <div class="mt-5 flex gap-3 flex-wrap">
+                        <button onclick="checkPart5(${index}, this)" class="px-6 py-2 bg-teal-400 hover:bg-teal-500 text-white font-bold rounded-full transition-colors flex items-center gap-2">✨ 魔法對答案</button>
+                        <button onclick="showAnswerP5(${index})" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold rounded-full transition-colors flex items-center gap-2">👀 顯示答案</button>
+                    </div>
+                    <div id="p5-res-${index}" class="mt-4 hidden p-4 rounded-xl font-bold"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        function checkPart5(index, btnNode) {
+            const q = part5Data[index];
+            let allCorrect = true;
+            let userAnsStr = [];
+            
+            for (const [id, correctVal] of Object.entries(q.answers)) {
+                const inputEl = document.getElementById(id);
+                // remove punctuation for loose checking
+                let userVal = inputEl.value.trim().toLowerCase().replace(/[.,!?]/g, '');
+                let expVal = correctVal.toLowerCase().replace(/[.,!?]/g, '');
+                
+                userAnsStr.push(inputEl.value || "未作答");
+                
+                if (userVal !== expVal) {
+                    allCorrect = false;
+                    inputEl.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
+                    inputEl.classList.remove('border-teal-400', 'bg-teal-50', 'text-teal-800');
+                } else {
+                    inputEl.classList.remove('border-red-500', 'bg-red-50', 'text-red-700');
+                    inputEl.classList.add('border-green-400', 'bg-green-50', 'text-green-700');
+                }
+            }
+
+            const resDiv = document.getElementById(`p5-res-${index}`);
+            resDiv.classList.remove('hidden');
+            
+            if (allCorrect) {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-green-100 text-green-800";
+                resDiv.innerHTML = `🎉 翻譯完全正確！<br><span class="text-sm font-normal mt-1 block">${q.exp}</span>`;
+                playSuccessSound(); triggerConfetti(btnNode); progress.p5.add(index); updateProgressUI();
+            } else {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-red-100 text-red-800";
+                resDiv.innerHTML = `💦 喔喔，角落生物覺得翻譯有點小錯誤喔！<br><span class="text-sm font-normal mt-2 block text-gray-700 bg-white p-2 rounded shadow-inner">✅ 正確答案：${q.ansText}</span><span class="text-sm font-normal mt-1 block">${q.exp}</span>`;
+                playWrongSound();
+                addToErrorBook(`p5-${index}`, `第四部份 翻譯填空`, q.desc, userAnsStr.join(" , "), q.ansText, q.exp);
+            }
+        }
+
+        function showAnswerP5(index) {
+            const q = part5Data[index];
+            for (const [id, correctVal] of Object.entries(q.answers)) {
+                const el = document.getElementById(id);
+                if(el) {
+                    el.value = correctVal;
+                    el.classList.remove('border-red-500', 'bg-red-50', 'text-red-700', 'border-teal-400', 'text-teal-800');
+                    el.classList.add('border-green-400', 'bg-green-50', 'text-green-700');
+                }
+            }
+        }
+
+        // --- Part 2: Vocab Logic --- //
+        function renderPart2() {
+            const container = document.getElementById('part2-container');
+            part2Data.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-2xl bg-white border-2 border-m-pink shadow-sm relative";
+                
+                const ansWord = q.answers[`p2-${q.id}`];
+                const fullWordHint = q.id == "1" ? "convenient" : q.id == "2" ? "butter" : q.id == "3" ? "delicious" : q.id == "4" ? "medium" : q.id == "5" ? "dangerous" : q.id == "6" ? "death" : q.id == "7" ? "deep" : q.id == "8" ? "chopsticks" : q.id == "9" ? "insects" : "teams";
+
+                card.innerHTML = `
+                    <button onclick="alert('🔍 偵探小小兵的提示：\\n這個單字是「 ${fullWordHint} 」，共有 ${fullWordHint.length} 個字母！\\n加油！拼拼看！')" class="absolute top-4 right-4 text-sm bg-pink-100 text-pink-600 px-3 py-1 rounded-full font-bold hover:bg-pink-200">🔍 偵探提示</button>
+                    <div class="text-xl leading-relaxed font-medium text-gray-700 mt-6">${q.textHtml}</div>
+                    <div class="flex gap-3 flex-wrap mt-5">
+                        <button onclick="checkPart2(${index}, this)" class="px-6 py-2 bg-pink-400 hover:bg-pink-500 text-white font-bold rounded-full transition-colors flex items-center gap-2">✨ 對答案</button>
+                        <button onclick="showAnswerP2(${index})" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold rounded-full transition-colors flex items-center gap-2">👀 顯示答案</button>
+                    </div>
+                    <div id="p2-res-${index}" class="mt-4 hidden p-4 rounded-xl font-bold"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkPart2(index, btnNode) {
+            const q = part2Data[index];
+            let allCorrect = true; let userAnsStr = []; let correctAnsStr = [];
+
+            for (const [id, correctVal] of Object.entries(q.answers)) {
+                const inputEl = document.getElementById(id);
+                const userVal = inputEl.value.trim().toLowerCase();
+                userAnsStr.push(userVal || "未填寫"); correctAnsStr.push(correctVal);
+
+                if (userVal !== correctVal.toLowerCase()) {
+                    allCorrect = false;
+                    inputEl.classList.add('border-red-500', 'bg-red-50', 'text-red-700'); inputEl.classList.remove('border-pink-200', 'bg-pink-50', 'text-pink-700');
+                } else {
+                    inputEl.classList.remove('border-red-500', 'bg-red-50', 'text-red-700'); inputEl.classList.add('border-green-400', 'bg-green-50', 'text-green-700');
+                }
+            }
+
+            const resDiv = document.getElementById(`p2-res-${index}`);
+            resDiv.classList.remove('hidden');
+            
+            if (allCorrect) {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-green-100 text-green-800";
+                resDiv.innerHTML = `🎉 拼寫完全正確！<br><span class="text-sm font-normal mt-1 block">${q.exp}</span>`;
+                playSuccessSound(); triggerConfetti(btnNode); progress.p2.add(index); updateProgressUI();
+            } else {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-red-100 text-red-800";
+                resDiv.innerHTML = `💦 喔喔，角落生物覺得拼字有點不對喔！<br><span class="text-sm font-normal mt-1 block">${q.exp}</span>`;
+                playWrongSound();
+                addToErrorBook(`p2-${index}`, `第一部份 文意字彙`, q.textHtml.replace(/<input[^>]*>/g, "____"), userAnsStr.join(", "), correctAnsStr.join(", "), q.exp);
+            }
+        }
+
+        function showAnswerP2(index) {
+            const q = part2Data[index];
+            for (const [id, correctVal] of Object.entries(q.answers)) {
+                const el = document.getElementById(id);
+                if(el) {
+                    el.value = correctVal;
+                    el.classList.remove('border-red-500', 'bg-red-50', 'text-red-700', 'border-pink-200', 'text-pink-700');
+                    el.classList.add('border-green-400', 'bg-green-50', 'text-green-700');
+                }
+            }
+        }
+
+        // --- Part 3: Single Choice Logic --- //
+        function renderPart3() {
+            const container = document.getElementById('part3-container');
+            part3Data.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "p-5 md:p-6 rounded-2xl bg-white border-2 border-m-blue shadow-sm";
+                let optionsHtml = q.options.map((opt, optIdx) => `
+                    <div onclick="selectOption('p3', ${index}, ${optIdx})" id="p3-opt-${index}-${optIdx}" class="opt-block opt-c${optIdx % 4}">${opt}</div>
+                `).join('');
+                card.innerHTML = `
+                    <div class="text-xl font-bold text-gray-800 mb-4 bg-blue-50/50 p-4 rounded-xl border-l-4 border-blue-400 shadow-sm">${q.id}. ${q.q}</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">${optionsHtml}</div>
+                    <div class="flex gap-3 flex-wrap mt-2">
+                        <button onclick="checkPart3(${index}, this)" class="px-6 py-2 bg-blue-400 hover:bg-blue-500 text-white font-bold rounded-full transition-colors flex items-center gap-2">🪄 魔法對答案</button>
+                        <button onclick="showAnswerP3(${index})" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold rounded-full transition-colors flex items-center gap-2">👀 顯示答案</button>
+                    </div>
+                    <div id="p3-res-${index}" class="mt-4 hidden p-4 rounded-xl font-bold"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        let userSelections = { p3: {}, p4: {} };
+
+        function selectOption(part, qIndex, optIndex) {
+            userSelections[part][qIndex] = optIndex;
+            for (let i = 0; i < 4; i++) {
+                const el = document.getElementById(`${part}-opt-${qIndex}-${i}`);
+                if (el) el.classList.remove('selected');
+            }
+            document.getElementById(`${part}-opt-${qIndex}-${optIndex}`).classList.add('selected');
+        }
+
+        function checkPart3(index, btnNode) {
+            const q = part3Data[index]; const userAns = userSelections.p3[index];
+            const resDiv = document.getElementById(`p3-res-${index}`);
+            resDiv.classList.remove('hidden');
+
+            if (userAns === undefined) {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-yellow-100 text-yellow-800";
+                resDiv.innerHTML = "⚠️ 小小兵提醒：請先選擇一個答案喔！🍌"; return;
+            }
+
+            if (userAns === q.ans) {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-green-100 text-green-800";
+                resDiv.innerHTML = `🎉 答對了！魔法能量滿分！<br><span class="text-sm font-normal mt-1 block">${q.exp}</span>`;
+                playSuccessSound(); triggerConfetti(btnNode); progress.p3.add(index); updateProgressUI();
+            } else {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-red-100 text-red-800";
+                resDiv.innerHTML = `💦 哎呀，施法失敗！正確答案是 ${q.options[q.ans]}。<br><span class="text-sm font-normal mt-1 block">${q.exp}</span>`;
+                playWrongSound(); addToErrorBook(`p3-${index}`, `第二部份 單題測驗 Q${q.id}`, q.q, q.options[userAns], q.options[q.ans], q.exp);
+            }
+        }
+
+        function showAnswerP3(index) {
+            const q = part3Data[index];
+            selectOption('p3', index, q.ans);
+        }
+
+        // --- Part 4: Reading & Cloze Logic --- //
+        function renderPart4Menu() {
+            const menuContainer = document.getElementById('part4-menu'); menuContainer.innerHTML = '';
+            const colors = ['pink', 'blue', 'green', 'yellow', 'purple', 'rose'];
+            const emojis = ['🧩', '📸', '🌍', '🛒', '🐻‍❄️', '🕵️']; 
+
+            part4Data.forEach((passageData, index) => {
+                const titleMatch = passageData.passage.match(/<h3[^>]*>(.*?)<\/h3>/);
+                const title = titleMatch ? titleMatch[1] : `Passage ${String.fromCharCode(65 + index)}`;
+                const card = document.createElement('div');
+                card.className = `menu-card macaron-${colors[index % colors.length]} rounded-2xl p-5 cursor-pointer shadow-sm flex items-center gap-4`;
+                card.onclick = () => openPassage(index);
+                card.innerHTML = `
+                    <div class="text-4xl w-12 text-center drop-shadow-sm">${emojis[index]}</div>
+                    <div class="flex-grow text-left">
+                        <h3 class="text-xl font-black">${title}</h3>
+                        <p class="text-sm font-bold opacity-80 mt-1">${passageData.isCloze ? '克漏字/配合題挑戰' : `閱讀挑戰共 ${passageData.questions.length} 題`}</p>
+                    </div>
+                    <div class="text-2xl opacity-50 pr-2 font-black">➔</div>
+                `;
+                menuContainer.appendChild(card);
+            });
+        }
+
+        function openPassage(index) {
+            document.getElementById('part4-menu').classList.add('hidden');
+            const contentContainer = document.getElementById('part4-content'); contentContainer.classList.remove('hidden');
+            document.getElementById('btn-back-part4').onclick = closePassage;
+            document.getElementById('btn-back-part4').innerHTML = "⬅️ 返回閱測選單";
+            document.getElementById('bottom-back-part4').innerHTML = `<button onclick="closePassage()" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-gray-700 font-bold inline-flex items-center gap-2 transition-all hover:bg-green-100 border-2 border-green-200">📖 返回閱測選單</button>`;
+
+            const pd = part4Data[index];
+            let questionsHtml = pd.questions.map(q => {
+                let opts = q.options.map((opt, optIdx) => `<div onclick="selectOption('p4', ${q.id}, ${optIdx})" id="p4-opt-${q.id}-${optIdx}" class="opt-block opt-c${optIdx % 4} ${userSelections.p4[q.id] === optIdx ? 'selected' : ''}">${opt}</div>`).join('');
+                return `
+                    <div class="p-5 rounded-2xl bg-white border-2 border-m-green shadow-sm ml-0 md:ml-8 mt-6">
+                        <div class="text-lg font-bold text-gray-800 mb-4 bg-green-50/50 p-4 rounded-xl border-l-4 border-green-400 shadow-sm">${q.id}. ${q.q}</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">${opts}</div>
+                        <div class="flex gap-3 flex-wrap mt-2">
+                            <button onclick="checkPart4(${index}, ${q.id}, this)" class="px-6 py-2 bg-green-400 hover:bg-green-500 text-white font-bold rounded-full transition-colors flex items-center gap-2">🌿 檢驗魔藥</button>
+                            <button onclick="showAnswerP4(${index}, ${q.id})" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold rounded-full transition-colors flex items-center gap-2">👀 顯示答案</button>
+                        </div>
+                        <div id="p4-res-${q.id}" class="mt-4 hidden p-4 rounded-xl font-bold"></div>
+                    </div>
+                `;
+            }).join('');
+
+            contentContainer.innerHTML = `
+                <div class="p-6 rounded-2xl bg-green-50 border border-green-200 shadow-inner">
+                    <div class="text-gray-800">${pd.passage}</div>
+                </div>
+                <div class="space-y-6">${questionsHtml}</div>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closePassage() {
+            document.getElementById('part4-content').classList.add('hidden'); document.getElementById('part4-menu').classList.remove('hidden');
+            document.getElementById('btn-back-part4').onclick = () => openView('view-home');
+            document.getElementById('btn-back-part4').innerHTML = "⬅️ 返回魔法大廳";
+            document.getElementById('bottom-back-part4').innerHTML = `<button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-gray-700 font-bold inline-flex items-center gap-2 transition-all hover:bg-green-100 border-2 border-green-200">🏰 返回魔法大廳</button>`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkPart4(pIndex, qId, btnNode) {
+            let qData = part4Data[pIndex].questions.find(q => q.id === qId);
+            const userAns = userSelections.p4[qId];
+            const resDiv = document.getElementById(`p4-res-${qId}`); resDiv.classList.remove('hidden');
+
+            if (userAns === undefined) {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-yellow-100 text-yellow-800"; resDiv.innerHTML = "⚠️ 魔法放大鏡找不到你的答案喔！"; return;
+            }
+
+            if (userAns === qData.ans) {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-green-100 text-green-800";
+                resDiv.innerHTML = `🎉 完全正確！你擁有看穿真相的魔法眼！<br><span class="text-sm font-normal mt-1 block">${qData.exp}</span>`;
+                playSuccessSound(); triggerConfetti(btnNode); progress.p4.add(`Q${qId}`); updateProgressUI();
+            } else {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-red-100 text-red-800";
+                resDiv.innerHTML = `💦 差一點點！正確答案是 ${qData.options[qData.ans]}。<br><span class="text-sm font-normal mt-1 block">${qData.exp}</span>`;
+                playWrongSound(); addToErrorBook(`p4-${qId}`, `第三部份 題組測驗 Q${qId}`, qData.q, qData.options[userAns], qData.options[qData.ans], qData.exp);
+            }
+        }
+
+        function showAnswerP4(pIndex, qId) {
+            let qData = part4Data[pIndex].questions.find(q => q.id === qId);
+            selectOption('p4', qId, qData.ans);
+        }
+
+        function checkGenericCloze(pIndex, btnNode) {
+            const correctData = part4Data[pIndex].clozeAnswers;
+            let allCorrect = true; let missing = false; let explanations = [];
+
+            for (let id in correctData) {
+                if (!document.getElementById(id).value) { missing = true; break; }
+            }
+
+            const resDiv = document.getElementById(`cloze-res-${pIndex}`); resDiv.classList.remove('hidden');
+
+            if (missing) {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-yellow-100 text-yellow-800"; resDiv.innerHTML = "⚠️ 小小兵提醒：請將所有空格都選完喔！🍌"; return;
+            }
+
+            for (let id in correctData) {
+                const selectEl = document.getElementById(id); const ansData = correctData[id]; const qNum = id.split('-')[1];
+                if (selectEl.value !== ansData.ans) {
+                    allCorrect = false;
+                    selectEl.classList.add('border-red-500', 'bg-red-50', 'text-red-700'); selectEl.classList.remove('border-green-300', 'bg-green-50', 'text-green-800', 'border-green-400');
+                    explanations.push(`第 ${qNum} 題：${ansData.exp}`);
+                    addToErrorBook(`p4-${qNum}`, `第三部份 題組測驗(克漏字) Q${qNum}`, ansData.qText || `填空題 ${qNum}`, selectEl.options[selectEl.selectedIndex].text, ansData.fullAns, ansData.exp);
+                } else {
+                    selectEl.classList.remove('border-red-500', 'bg-red-50', 'text-red-700'); selectEl.classList.add('border-green-400', 'bg-green-50', 'text-green-700');
+                    progress.p4.add(qNum);
+                }
+            }
+            updateProgressUI();
+
+            if (allCorrect) {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-green-100 text-green-800"; resDiv.innerHTML = `🎉 恭喜你，克漏字/配合題全部答對！你擁有看穿真相的魔法眼！`;
+                playSuccessSound(); triggerConfetti(btnNode);
+            } else {
+                resDiv.className = "mt-4 p-4 rounded-xl font-bold bg-red-100 text-red-800"; resDiv.innerHTML = `💦 差一點點！角落生物把錯誤的題目記在魔法書裡了。<br><span class="text-sm font-normal mt-2 block space-y-1">${explanations.join('<br>')}</span>`;
+                playWrongSound();
+            }
+        }
+
+        function showAnswerCloze(pIndex) {
+            const correctData = part4Data[pIndex].clozeAnswers;
+            for (let id in correctData) {
+                const selectEl = document.getElementById(id);
+                if (selectEl) {
+                    selectEl.value = correctData[id].ans;
+                    selectEl.classList.remove('border-red-500', 'bg-red-50', 'text-red-700');
+                    selectEl.classList.add('border-green-400', 'bg-green-50', 'text-green-700');
+                }
+            }
+        }
+
+        // --- Error Book Logic --- //
+        function addToErrorBook(errId, section, questionText, userAns, correctAns, exp) {
+            if (!errorBook.find(e => e.id === errId)) {
+                errorBook.push({ id: errId, section, q: questionText, uA: userAns, cA: correctAns, exp }); updateProgressUI();
+            }
+        }
+
+        function removeError(errId) {
+            errorBook = errorBook.filter(e => e.id !== errId); updateProgressUI(); renderErrorBook();
+            playSuccessSound(); confetti({ particleCount: 40, spread: 50, origin: { y: 0.8 }, colors: ['#FDFD96'] });
+        }
+
+        function renderErrorBook() {
+            const container = document.getElementById('errors-container');
+            if (errorBook.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-gray-400 font-bold text-xl">✨ 太棒了！目前沒有錯題喔！繼續保持魔法能量！✨</div>`; return;
+            }
+            container.innerHTML = errorBook.map((err) => `
+                <div class="p-5 rounded-2xl bg-yellow-50 border border-yellow-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-yellow-200 text-yellow-800 px-3 py-1 rounded-bl-xl font-bold text-sm">${err.section}</div>
+                    <div class="text-lg font-bold text-gray-800 mt-4 mb-2">${err.q}</div>
+                    <div class="flex flex-col gap-2 text-sm md:text-base">
+                        <div class="text-red-500 font-semibold">❌ 你的答案：${err.uA}</div>
+                        <div class="text-green-600 font-semibold">✅ 正確答案：${err.cA}</div>
+                        <div class="mt-1 text-gray-600 bg-white p-3 rounded-lg border border-gray-100 shadow-inner">💡 <b>魔法詳解：</b> ${err.exp}</div>
+                        <div class="mt-2 text-right">
+                            <button onclick="removeError('${err.id}')" class="px-5 py-2 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold rounded-full transition-colors shadow-sm text-sm">✨ 我學會了！消除錯題</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
